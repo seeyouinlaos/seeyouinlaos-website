@@ -7,6 +7,7 @@
    idempotent; a full room is refused; a package plan is pure and a stage no defined option can take goes on the waiting
    list at USD 0; the draft revision precondition keeps a stale device from resurrecting a removed item; the Worker stores
    a draft and a submission exactly as sent (no strip) and the emails list the held room under STAYS with its amount. */
+import './booking-day.mjs';   /* before the Guest House deadline of 30 Nov 2026 */
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';

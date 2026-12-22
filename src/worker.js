@@ -68,6 +68,7 @@ import { canonicalKey, canonicalLines, lineAs, viewAs } from './legacy-keys.js';
 import { stageOf, dedicatedStages } from './rooms.js';
 import { WEDDING_PEOPLE } from './seating.js';
 import { composeGuestMail, composeOwnerMail } from './mail-templates.js';
+import { openFile as openLibraryFile } from './library.js';   /* HS-061 · the Owners' documents, opened by a signed link */
 import { profileModel } from './admin-profile.js';   /* HS-035 P1 · the admin guest profile, read only (Owners, 21 Nov 2026) */
 import { completion as graphCompletion, normalizeScope as graphScope, isRelevant as graphRelevant, STAGES as GRAPH_STAGES, STAGE_IDS as GRAPH_IDS, participationOf as graphParticipation, partyNeed as graphPartyNeed, travelsIn as graphTravels } from './stage-graph.js';
 import { profileMissing as questionnaireMissing, finaleOf, PHOTO_LABEL, GENRES } from './questionnaire.js';   /* the one questionnaire: what About You and the wedding night require (Owner, 22 Sep 2026) */
@@ -107,6 +108,8 @@ export default {
         'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex, nofollow',
         'x-frame-options': 'DENY', 'referrer-policy': 'no-referrer', 'x-content-type-options': 'nosniff' } });
     }
+    /* THE DOCUMENTS (Owners, 22 Dec 2026 · HS-061): one file of the private store, only by a link signed for its document */
+    if (url.pathname.startsWith('/library/')) return openLibraryFile(request, env, url);
     if (url.pathname === '/api/billing' || url.pathname.startsWith('/api/billing/')) {
       return handleBilling(request, env, url, corsHeaders(request), BILLING_DEPS);
     }

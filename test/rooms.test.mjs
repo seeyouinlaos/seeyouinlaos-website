@@ -12,6 +12,7 @@
    positioned by time · migration, assignment and the clean reset are Guest
    Relations acts.
    ========================================================================== */
+import './booking-day.mjs';   /* before the Guest House deadline of 30 Nov 2026 */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { Rooms, unitsOf, unitOf, allUnits, mayJoin, stageOf, STAGES, PLACES, firstNameOf } from '../src/rooms.js';

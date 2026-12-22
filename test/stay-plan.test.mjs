@@ -14,6 +14,7 @@
    · THERE IS NO SELF-SERVICE EXTENSION: the paid extra nights that used to be
      bookable here were withdrawn by the Owner, and nothing may bring them back.
    ========================================================================== */
+import './booking-day.mjs';   /* before the Guest House deadline of 30 Nov 2026 */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { Rooms, stageOf } from '../src/rooms.js';

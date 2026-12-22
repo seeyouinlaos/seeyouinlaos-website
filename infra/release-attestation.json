@@ -2,17 +2,15 @@
  "about": "Signed by src/release-attest.mjs on the release machine; verified by src/release-verify.cjs in the build. Not the Owner's consent — a record that these checks passed for exactly this tree.",
  "payload": {
   "v": 1,
-  "tree": "9b3e65dbf20946b717b5de8322c24dc3f6ea63ca",
+  "tree": "11a40b81b531add6895fa6fb494e2c1dc6994b11",
   "pricingRef": "c16db7f0db63",
   "keyId": "d02a1256537ec29e",
-  "at": "2026-11-27T15:18:29.139Z",
-  "base": "4ff0a873e0b50a66ca792b8daa1285b19547fb64",
-  "markers": {
-   "OWNER_PRICING_CHANGE": "Owners' order 27 Nov 2026 (HS-060), figures confirmed 27 Nov 2026: complimentary upgrade of two guests to the Noble Courtyard Suite, room 101, Pre-Wedding + Wedding Stay 25.02.-01.03.2027, prices unchanged; 009 rows 45-48: C-NOBLE-COURTYARD USD 162.50 x Nights_Rule 2, D1-NOBLE-COURTYARD USD 170 x Nights_Rule 1 per person; new 002 product C-NOBLE-COURTYARD (DRAFT, no Standard_Rate) [ref c16db7f0db63]"
-  },
+  "at": "2026-12-22T16:18:51.756Z",
+  "base": "8f719f809b35633444ac437f23fb45a908b1437b",
+  "markers": {},
   "checks": {
    "npmTest": {
-    "pass": 1213,
+    "pass": 1221,
     "fail": 0
    },
    "releaseCheck": {
@@ -25,5 +23,5 @@
    }
   }
  },
- "signature": "eXV1G5SQByMZAQzhJgd7S3KFubTp4N+2XGUn0vTFgMoLE4Fg1Szzdw0HE1zSUpkDs737gTnqhxzAgGS5fYBCDA=="
+ "signature": "hOc8RerTTVy72K0S6ouKuEWCcayItjhV798mlDLQNck1FvjZQ1nvfwq3xNz5iYaLVPyxi3Ip+c6DfoKvvTlADA=="
 }

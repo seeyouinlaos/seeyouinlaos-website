@@ -11,6 +11,7 @@
      chargeable confirmed lines only.
    · D2 = GUEST HOUSE COMPLIMENTARY: one shared house of four places (one bedroom, Edit 7); never "Private Residence"; occupants visible.
    · THE CURRENT MASTER WINS: C86 USD 105; Lijiang and Kempinski six rooms per category; the dated restaurant moves. */
+import './booking-day.mjs';   /* before the Guest House deadline of 30 Nov 2026 */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
