@@ -5,6 +5,7 @@
      does not carry it is refused; a device honours it once, keeping only an edit made while the copy was being read.
    · QUESTION 5 ("Anything you would rather avoid?") is gone from every surface; the flavour stays as shipped.
    · THE BANGKOK CLIP: the destination card declares the local H.264 derivative, gate V1 reads the streams by name. */
+import './booking-day.mjs';   /* before the Guest House deadline of 30 Nov 2026 */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync, statSync } from 'node:fs';

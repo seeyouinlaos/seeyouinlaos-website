@@ -10,6 +10,7 @@
    RELEASE 014 (Owner, 19 Sep 2026): the "Private Residence" is gone — the wedding window's second address is D2 · Guest House
    complimentary (record key guestHouse, window guesthouse, room guest-house, card #j-guesthouse); the Riverside Hotel's frames
    come from the Owner's Riverside folder and are read from the record, never pinned to a count. */
+import './booking-day.mjs';   /* before the Guest House deadline of 30 Nov 2026 */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync, readdirSync } from 'node:fs';

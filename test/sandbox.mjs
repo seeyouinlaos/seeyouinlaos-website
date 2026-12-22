@@ -70,6 +70,7 @@ export function page(opts = {}) {
   sb.window = sb; sb.globalThis = sb;
   /* the invitation gate as the page sees it: an authenticated guest passes at once */
   sb.SIYL_INVITE = { require: (fn) => { const a = JSON.parse(sb.localStorage.getItem('siyl.auth') || 'null'); if (a && a.guestId && a.bearer) fn(a); else sb.__gateOpened = (sb.__gateOpened || 0) + 1; }, stale: () => false, leave: () => {}, open: () => {}, close: () => {}, bearer: () => { const a = JSON.parse(sb.localStorage.getItem('siyl.auth') || 'null'); return (a && a.bearer) || ''; } };
+  if (globalThis.__BOOKING_DAY__) sb.Date = globalThis.__BOOKING_DAY__;   /* test/booking-day.mjs */
   vm.createContext(sb);
   if (opts.auth !== null) sb.localStorage.setItem('siyl.auth', JSON.stringify(opts.auth === undefined ? PEGGY : opts.auth));
   if (opts.seed) Object.entries(opts.seed).forEach(([k, v]) => sb.localStorage.setItem(k, typeof v === 'string' ? v : JSON.stringify(v)));

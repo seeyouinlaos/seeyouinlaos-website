@@ -24,6 +24,7 @@
    ========================================================================== */
 
 import { identify, loadIndex } from './auth.js';
+import { readLibrary, putFile as putLibraryFile, putIndex as putLibraryIndex } from './library.js';
 import { requireBillingAdmin, isBillingAdmin, roleOf, adminLabel } from './billing/admin.js';
 import {
   loadItems, loadSpecialRates, loadEvidenceIndex, loadPaymentJournal,
@@ -3201,6 +3202,16 @@ export async function handleBilling(request, env, url, cors, deps) {
       /* THE OWNERS' SEATING & ROOM ASSIGNMENTS (Owners, 18 Nov 2026) — read with GET, every write a POST */
       case 'admin/assignments': return await adminAssignments(env, identity, url, cors);
       case 'admin/arrivals': return await adminArrivals(env, identity, url, cors);
+      /* THE DOCUMENTS (Owners, 22 Dec 2026 · HS-061): the catalogue is read with GET; a file and a new catalogue come with PUT; no delete */
+      case 'admin/library':
+        if (request.method !== 'GET') return jsonRes({ ok: false, error: 'GET only' }, 405, cors);
+        return await readLibrary(env, cors);
+      case 'admin/library/file':
+        if (request.method !== 'PUT') return jsonRes({ ok: false, error: 'PUT only' }, 405, cors);
+        return await putLibraryFile(request, env, url, cors);
+      case 'admin/library/index':
+        if (request.method !== 'PUT') return jsonRes({ ok: false, error: 'PUT only' }, 405, cors);
+        return await putLibraryIndex(request, env, cors);
       case 'admin/pwd': return await adminPwd(env, identity, url, cors);
       case 'admin/pwd/release':
         if (request.method !== 'POST') return jsonRes({ ok: false, error: 'POST only' }, 405, cors);

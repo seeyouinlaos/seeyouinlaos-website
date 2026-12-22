@@ -23,7 +23,7 @@ ONE website: the Cloudflare Worker `seeyouinlaos-website` at https://seeyouinlao
 ## Bindings (wrangler.jsonc)
 - `ASSETS`: the static site (`.assetsignore` keeps source, tests, docs and config out of it).
 - `REG_KV` (KV): submissions, confirmations, contacts, drafts fallback.
-- `DOCS` (R2, private): guest documents, payment QR codes, issued statement PDFs.
+- `DOCS` (R2, private): guest documents, payment QR codes, issued statement PDFs, the Owners’ project documents under `library/` (HS-061, src/library.js).
 - Durable Objects (SQLite classes, migrations v1–v5):
   - `INVENTORY` → Inventory;
   - `SEATING` → Seating;

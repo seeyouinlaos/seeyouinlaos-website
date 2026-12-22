@@ -17,6 +17,7 @@
    · The action follows the guest; the accent is Cherry #74070E alone; the
      entrance plays once and reduced motion arrives already finished.
    ========================================================================== */
+import './booking-day.mjs';   /* before the Guest House deadline of 30 Nov 2026 */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';

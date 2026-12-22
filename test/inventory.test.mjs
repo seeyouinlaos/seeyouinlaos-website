@@ -4,6 +4,7 @@
  * cross-session race is proved separately against the DEPLOYED ledger and
  * recorded in docs/acceptance — a unit test cannot prove atomicity.
  * Run: npm test */
+import './booking-day.mjs';   /* before the Guest House deadline of 30 Nov 2026 */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';

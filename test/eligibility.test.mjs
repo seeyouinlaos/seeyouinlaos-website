@@ -5,6 +5,7 @@
    individual guest places (no room in the source is a single); the Guest House complimentary is ONE shared unit of SIX
    places. Capacity is units × places, never a separate counter; only real bookings consume it. The rule lives in the
    engine and the browser must agree with it. No access code appears here. */
+import './booking-day.mjs';   /* before the Guest House deadline of 30 Nov 2026 */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';

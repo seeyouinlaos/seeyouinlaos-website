@@ -6,6 +6,7 @@
    Stage D: 1 SOUPHATTRA HERITAGE (every category from The Heritage USD 145 upward; two nights, the second complimentary —
    the total is ONE nightly rate, never twice) and 2 GUEST HOUSE (USD 0,
    complimentary, both nights hosted, four shared places — one bedroom, Edit 7). D1 exhausted → the waiting list, never a silent move to D2 / D3. */
+import './booking-day.mjs';   /* before the Guest House deadline of 30 Nov 2026 */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { page, roomsFetch, doState, plain, src, PEGGY, LIN } from './sandbox.mjs';
