@@ -79,6 +79,8 @@
     [].forEach.call(root.querySelectorAll('.lib-doc'), function (d) { var on = !q || d.getAttribute('data-lib-find').indexOf(q) >= 0; d.hidden = !on; any = any || on; });
     [].forEach.call(root.querySelectorAll('.lib-sec'), function (s) { if (s.querySelector('.lib-doc')) s.hidden = !s.querySelector('.lib-doc:not([hidden])'); });
     var n = root.querySelector('.lib-none'); if (n) n.hidden = any;
+    /* while a name is typed the list of all documents steps aside, so the first match stands right under the field */
+    var j = root.querySelector('.lib-jump'); if (j) j.hidden = !!q;
   }
   function wire(root, on) {
     if (prev.wire) prev.wire(root, on);

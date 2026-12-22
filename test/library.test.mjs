@@ -97,11 +97,10 @@ test('THE LINK · opens its own document without a bearer, never another one, ne
   assert.equal(r.status, 200); assert.equal(await r.text(), '<p>two</p>');
   const csp = r.headers.get('content-security-policy');
   assert.ok(csp.startsWith(SANDBOX + ';')); assert.doesNotMatch(csp, /allow-same-origin|allow-top-navigation|allow-forms/);
-  /* a document loads nothing from, and sends nothing to, another website: the only address in the policy is the site itself, for pictures and films */
-  assert.match(csp, /default-src 'none'/); assert.match(csp, /form-action 'none'/); assert.match(csp, /base-uri 'none'/);
-  const own = O, by = Object.fromEntries(csp.split('; ').map((d) => [d.split(' ')[0], d.split(' ').slice(1)]));
-  assert.deepEqual([...new Set(csp.match(/https?:\/\/[^ ;]+/g))], [own]); assert.doesNotMatch(csp, /\*|'self'/);
-  for (const [k, v] of Object.entries(by)) if (v.includes(own)) assert.match(k, /^(img|media)-src$/);
+  /* a document loads nothing from another website; the whole policy is written out here, so that loosening one word of it fails */
+  assert.equal(csp, 'sandbox allow-scripts allow-popups allow-popups-to-escape-sandbox allow-downloads allow-modals; default-src \'none\'; '
+    + 'script-src \'unsafe-inline\' \'unsafe-eval\' blob: data:; style-src \'unsafe-inline\' blob: data:; img-src blob: data: ' + O + '; media-src blob: data: ' + O
+    + '; font-src blob: data:; connect-src blob: data:; frame-src blob: data:; worker-src blob:; base-uri \'none\'; form-action \'none\'');
   for (const [h, v] of [['cache-control', 'private, no-store'], ['x-robots-tag', 'noindex, nofollow'], ['referrer-policy', 'no-referrer'], ['x-content-type-options', 'nosniff'], ['content-type', 'text/html; charset=utf-8']]) assert.equal(r.headers.get(h), v);
   const pdf = await open(base.sheet + 'v8.pdf'); assert.equal(pdf.headers.get('content-type'), 'application/pdf'); assert.equal(pdf.headers.get('content-security-policy'), null, 'a sandboxed PDF does not open');
   assert.equal((await open(base.sheet + 'v8.pdf', { method: 'HEAD' })).status, 200);
@@ -131,7 +130,8 @@ test('EVERY TYPE · only pictures and PDFs come without the sandbox; the type fo
 });
 
 test('THE TAB · names escaped, only safe addresses are links, files open in a new tab through the signed base; the other tabs stay', async () => {
-  let resolve; const answer = { ok: true, status: 200, j: { ok: true, version: 3, until: Date.now() / 1000 + 9999, index: INDEX, base: { 'journey-book': '/library/1.a/journey-book/', sheet: '/library/1.b/sheet/' } } };
+  const many = { id: 'manuals', name: 'Manuals', current: Array.from({ length: 6 }, (_, i) => ({ label: '<i>m' + i, path: 'sheet/m' + i + '.pdf' })), original: [], edit: [], versions: [] };
+  let resolve; const answer = { ok: true, status: 200, j: { ok: true, version: 3, until: Date.now() / 1000 + 9999, index: { ...INDEX, sections: [...INDEX.sections, { id: 'p', title: 'Project', docs: [many] }] }, base: { 'journey-book': '/library/1.a/journey-book/', sheet: '/library/1.b/sheet/' } } };
   const w = { SIYL_ADMIN_EXT: { views: { pwd: () => 'PWD' }, tabs: [['pwd', 'Dinner']], state: () => 7, unsaved: () => true } };
   vm.runInNewContext(src('assets/admin-library.js'), { window: w, document: { addEventListener() {}, querySelectorAll: () => [] }, setTimeout: () => 1, clearTimeout() {}, Date, Math, console });
   const X = w.SIYL_ADMIN_EXT; const done = new Promise((r) => { resolve = r; });
@@ -142,6 +142,14 @@ test('THE TAB · names escaped, only safe addresses are links, files open in a n
   assert.match(h, /Journey &lt;b&gt;Book&lt;\/b&gt;/); assert.doesNotMatch(h, /<b>Book|javascript:/);
   assert.match(h, /href="\/library\/1\.a\/journey-book\/v2\.html" data-lib-path="journey-book\/v2\.html" target="_blank" rel="noopener noreferrer"/);
   assert.match(h, /href="\/admin\/billing#finance">Finance/); assert.match(h, /Original[\s\S]*Edit[\s\S]*Versions/);
+  /* more than four current files: a plain list, escaped and renewable like every other link */
+  const list = /<div class="lib-g lib-many">([\s\S]*?)<\/div>/.exec(h)[1];
+  assert.equal((list.match(/data-lib-path="sheet\/m\d\.pdf"/g) || []).length, 6); assert.doesNotMatch(h, /<i>m/); assert.equal((h.match(/lib-many/g) || []).length, 1);
+  /* while a name is typed the list of all documents steps aside; an empty field brings it back */
+  const doc = (name) => ({ getAttribute: () => name, hidden: false }), docs = [doc('journey book'), doc('function sheet')], jump = { hidden: false }, none = { hidden: true }, on = {};
+  X.wire({ querySelector: (s) => ({ '.lib': {}, '.lib-jump': jump, '.lib-none': none })[s] || null, querySelectorAll: (s) => (s === '.lib-doc' ? docs : []) }, (s, e, fn) => { on[s] = fn; });
+  const type = (value) => { on['[data-lib-q]']({ value }); return [jump.hidden, ...docs.map((d) => d.hidden), none.hidden].join(); };
+  assert.equal(type('Journey'), 'true,false,true,true'); assert.equal(type('zzz'), 'true,true,true,false'); assert.equal(type(' '), 'false,false,false,true');
   assert.equal(X.library.hrefOf({ url: '//evil.example' }), ''); assert.equal(X.library.hrefOf({ url: 'http://x' }), ''); assert.equal(X.library.hrefOf({ path: 'other/x.pdf' }), '');
 });
 

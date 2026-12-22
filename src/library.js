@@ -34,7 +34,8 @@ const DOWNLOAD = {
   zip: 'application/zip',
 };
 export const SANDBOX = 'sandbox allow-scripts allow-popups allow-popups-to-escape-sandbox allow-downloads allow-modals';
-/* a document brings its own scripts, typefaces and pictures; it can load nothing from, and send nothing to, another website */
+/* a document brings its own scripts, typefaces and pictures and loads nothing from another website. What the browser gives no switch
+   for: a page may still lead itself or a new tab to an address, so only documents of the Owners' own project belong here */
 export const policy = (origin) => [
   SANDBOX, "default-src 'none'", "script-src 'unsafe-inline' 'unsafe-eval' blob: data:", "style-src 'unsafe-inline' blob: data:",
   'img-src blob: data: ' + origin, 'media-src blob: data: ' + origin, 'font-src blob: data:', 'connect-src blob: data:',

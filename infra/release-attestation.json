@@ -2,11 +2,11 @@
  "about": "Signed by src/release-attest.mjs on the release machine; verified by src/release-verify.cjs in the build. Not the Owner's consent — a record that these checks passed for exactly this tree.",
  "payload": {
   "v": 1,
-  "tree": "5948c1a407339b39ae5e9f93ccc7338acb0d50ea",
+  "tree": "11a40b81b531add6895fa6fb494e2c1dc6994b11",
   "pricingRef": "c16db7f0db63",
   "keyId": "d02a1256537ec29e",
-  "at": "2026-12-22T16:10:26.809Z",
-  "base": "a2106b654821d35f0e393ca37b2195865363a0ff",
+  "at": "2026-12-22T16:18:51.756Z",
+  "base": "8f719f809b35633444ac437f23fb45a908b1437b",
   "markers": {},
   "checks": {
    "npmTest": {
@@ -23,5 +23,5 @@
    }
   }
  },
- "signature": "Jo/2JBaUROvB9KZzdrXuUeTkPDFontOcjJ/nsm6+rU+nmGwtLGbukxD8uyDghVo0Ct7DojoIqqUftOoN/bifAw=="
+ "signature": "hOc8RerTTVy72K0S6ouKuEWCcayItjhV798mlDLQNck1FvjZQ1nvfwq3xNz5iYaLVPyxi3Ip+c6DfoKvvTlADA=="
 }
