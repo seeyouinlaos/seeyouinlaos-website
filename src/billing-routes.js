@@ -3205,7 +3205,7 @@ export async function handleBilling(request, env, url, cors, deps) {
       /* THE DOCUMENTS (Owners, 22 Dec 2026 · HS-061): the catalogue is read with GET; a file and a new catalogue come with PUT; no delete */
       case 'admin/library':
         if (request.method !== 'GET') return jsonRes({ ok: false, error: 'GET only' }, 405, cors);
-        return await readLibrary(env, cors);
+        return await readLibrary(request, env, url, cors);
       case 'admin/library/file':
         if (request.method !== 'PUT') return jsonRes({ ok: false, error: 'PUT only' }, 405, cors);
         return await putLibraryFile(request, env, url, cors);

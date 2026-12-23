@@ -2,15 +2,17 @@
  "about": "Signed by src/release-attest.mjs on the release machine; verified by src/release-verify.cjs in the build. Not the Owner's consent — a record that these checks passed for exactly this tree.",
  "payload": {
   "v": 1,
-  "tree": "11a40b81b531add6895fa6fb494e2c1dc6994b11",
+  "tree": "5bd64a5ec6352ae89826f5acf8a7d6c45c2296b3",
   "pricingRef": "c16db7f0db63",
   "keyId": "d02a1256537ec29e",
-  "at": "2026-12-22T16:18:51.756Z",
-  "base": "8f719f809b35633444ac437f23fb45a908b1437b",
-  "markers": {},
+  "at": "2026-12-23T02:11:49.668Z",
+  "base": "b169a93ef85709b5b2e3b05af1a40ef29d790f5b",
+  "markers": {
+   "OWNER_INFRA_CHANGE": "seeyouinlaos.com recorded as the one main website and production domain; Always Use HTTPS of the zone authorised (Owner, 23 Dec 2026)"
+  },
   "checks": {
    "npmTest": {
-    "pass": 1221,
+    "pass": 1222,
     "fail": 0
    },
    "releaseCheck": {
@@ -23,5 +25,5 @@
    }
   }
  },
- "signature": "hOc8RerTTVy72K0S6ouKuEWCcayItjhV798mlDLQNck1FvjZQ1nvfwq3xNz5iYaLVPyxi3Ip+c6DfoKvvTlADA=="
+ "signature": "mySJlN/JQld/e8GvRXK6ld6MRIDgfT8BaKTQC8SYrNoNYNE5JsHTTdyJFB7Y3wC0c3gewlzGVtUKKcEjN4+aCw=="
 }

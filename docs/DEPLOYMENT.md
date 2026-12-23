@@ -1,7 +1,8 @@
-# Deployment — See You In Laos (production, as of 8 Oct 2026)
+# Deployment — See You In Laos (production, as of 23 Dec 2026)
 
-ONE website: the Cloudflare Worker `seeyouinlaos-website` at https://seeyouinlaos-website.suthep-hrg.workers.dev
-(`wrangler.jsonc → name`). The infrastructure is frozen (Owner, 18 Sep 2026). `infra/PRODUCTION.json` holds the frozen state, and
+**The one main website and production domain is https://seeyouinlaos.com (Owner, 23 Dec 2026, binding).** It is served by the Cloudflare
+Worker `seeyouinlaos-website` (`wrangler.jsonc → name`), to which the domain is attached in the Cloudflare dashboard; the same Worker also
+answers at its technical origin https://seeyouinlaos-website.suthep-hrg.workers.dev, and links to it keep working. The infrastructure is frozen (Owner, 18 Sep 2026). `infra/PRODUCTION.json` holds the frozen state, and
 `src/infra-guard.cjs` (release gate I1) enforces it. Changing anything below needs an explicit Owner authorisation and an
 `OWNER-INFRA-CHANGE: <what>` trailer in the commit.
 
@@ -23,7 +24,9 @@ ONE website: the Cloudflare Worker `seeyouinlaos-website` at https://seeyouinlao
 ## Bindings (wrangler.jsonc)
 - `ASSETS`: the static site (`.assetsignore` keeps source, tests, docs and config out of it).
 - `REG_KV` (KV): submissions, confirmations, contacts, drafts fallback.
-- `DOCS` (R2, private): guest documents, payment QR codes, issued statement PDFs, the Owners’ project documents under `library/` (HS-061, src/library.js).
+- `DOCS` (R2, private): guest documents, payment QR codes, issued statement PDFs, the Owners’ project documents under `library/` (HS-061,
+  src/library.js). A document opens at `/library/<document>/<file>` only in a browser where Haruthai or Suthep is signed in: the console's read
+  leaves a ticket there (an http-only cookie, one hour at most), and every opening checks it and the sign-in behind it. An address passed on opens nothing.
 - Durable Objects (SQLite classes, migrations v1–v5):
   - `INVENTORY` → Inventory;
   - `SEATING` → Seating;
@@ -48,5 +51,7 @@ ONE website: the Cloudflare Worker `seeyouinlaos-website` at https://seeyouinlao
 
 ## Notes
 - The Flight Tracker (Duffel integration, currency service, hotel data, market dashboard) was removed from the site.
-- No custom domain, second runtime, Cloudflare Pages or GitHub Pages without the Owner's explicit authorisation (CLAUDE.md ·
+- No other domain, second runtime, Cloudflare Pages or GitHub Pages without the Owner's explicit authorisation (CLAUDE.md ·
   infrastructure freeze).
+- "Always Use HTTPS" of the zone seeyouinlaos.com is authorised by the Owner (23 Dec 2026). It is a zone setting in the Cloudflare dashboard
+  (SSL/TLS · Edge Certificates), not part of the repository.

@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Version** | 1.1 · 24. November 2026 (v1.0 angelegt **vor** der Änderung HS-058.18, Commit c1d8a07; v1.1 nach der Umsetzung, Abschnitt 9) |
+| **Version** | 1.2 · 23. Dezember 2026 (v1.0 angelegt **vor** der Änderung HS-058.18, Commit c1d8a07; v1.1 nach der Umsetzung, Abschnitt 9; v1.2 Operations Master korrigiert, Abschnitt 7) |
 | **Basis** | `main` 60ef6e8 (live) · Task-Branch `hs-058-18-pool-area` |
 | **Auftrag** | Owners, 24.11.2026 (HS-058.18): Wedding Dinner zurück an den Poolbereich, Wedding Schedule website-weit abgleichen, Karte zurück auf Pool Area, letztes Hero-Video entfernen |
 | **Zweck** | Eine Stelle, an der der verbindliche Ablauf und alle Seiten, Komponenten und Datenquellen stehen, die ihn zeigen. Jede künftige Änderung am Programm prüft diese Liste. |
@@ -175,9 +175,10 @@ Nicht geändert: Buchungen, Preise, Zahlungen, Gästezuordnungen, Sitzplätze un
 
 ## 7. Abweichungen zu anderen Quellen (nicht übernommen, für die Owners)
 
-- **Operations Master, Tab `000_Master_Timeline` (Stand 24.11.2026):** nennt intern u. a. Wedding ceremony 16:30–17:00 und Wedding Dinner
-  19:15–21:30 sowie am 27.02. „Welcome Moment“ 15:15–16:00. Die Website zeigt die freigegebenen Zeiten (Vow Ceremony 15:30, Dinner 19:30);
-  der Auftrag vom 24.11.2026 bestätigt 19:30. Nichts davon wurde übernommen.
+- **Operations Master, Tab `000_Master_Timeline` – ERLEDIGT am 23.12.2026 (HS-061.3, Owner-Auftrag):** nannte bis dahin Wedding ceremony
+  16:30–17:00 und Wedding Dinner 19:15–21:30. Er steht jetzt auf den freigegebenen Zeiten: **Vow Ceremony 15:30, Wedding Dinner 19:30**. Die
+  Schritte, die nur an diesen beiden Programmpunkten hängen, sind mitgezogen (Zeremonie 60 Minuten früher, Beginn des Dinners 15 Minuten später).
+  Die Website war und bleibt unverändert richtig. Der interne „Welcome Moment“ am 27.02. (15:15–16:00) ist nicht Teil des Website-Programms.
 - **Restaurantkarte Cảm Ơn (`assets/experiences.js`, `vte-camon`):** nennt „26 February Dinner“ und „27 February Lunch“, der Pre-Wedding
   Dinner ist am 27.02. um 18:30 (bekannter offener Punkt HS-058.4).
 
@@ -189,6 +190,7 @@ Nicht geändert: Buchungen, Preise, Zahlungen, Gästezuordnungen, Sitzplätze un
 |---|---|---|
 | 1.0 | 24.11.2026 | Angelegt vor HS-058.18: verbindlicher Ablauf, Backup des Stands 60ef6e8, geplante Änderungen |
 | 1.1 | 24.11.2026 | HS-058.18 umgesetzt (lokal, Branch `hs-058-18-pool-area`, nicht veröffentlicht): Abschnitt 9 |
+| 1.2 | 23.12.2026 | Operations Master auf 15:30 und 19:30 korrigiert (Abschnitt 7); am Programm und an der Website ändert sich nichts |
 
 ---
 

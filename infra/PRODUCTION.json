@@ -5,7 +5,7 @@
   "workersDevSubdomain": "suthep-hrg",
   "workersDev": true,
   "publicOrigin": "https://seeyouinlaos-website.suthep-hrg.workers.dev",
-  "customDomains": [],
+  "customDomains": [{ "host": "seeyouinlaos.com", "also": "www.seeyouinlaos.com", "role": "the one main website and production domain (Owner, 23 Dec 2026, binding)", "attached": "to this Worker in the Cloudflare dashboard, not in wrangler.jsonc", "alwaysUseHttps": "authorised by the Owner on 23 Dec 2026 · a zone setting, switched on in the Cloudflare dashboard" }],
   "routes": [],
   "githubPages": "disabled",
   "cloudflarePages": "not used",
